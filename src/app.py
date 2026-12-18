@@ -1,0 +1,103 @@
+
+from flask import Flask, render_template, request, redirect, url_for, flash
+
+from src.database import init_db
+from src.models import (
+    create_task,
+    get_all_tasks,
+    get_task,
+    update_task,
+    delete_task,
+    PRIORITIES,
+    STATUSES
+)
+
+# Configuração principal da aplicação
+app = Flask(__name__, template_folder="../templates", static_folder="../static")
+
+app.config["SECRET_KEY"] = "techflow-development-key"
+
+# Inicialização do banco de dados
+init_db()
+
+@app.route("/")
+def index():
+    """Exibe o painel principal."""
+    tasks = get_all_tasks()
+
+    return render_template(
+        "index.html",
+        tasks=tasks,
+        priorities=PRIORITIES,
+        statuses=STATUSES
+    )
+
+@app.route("/criar", methods=["POST"])
+def criar():
+    """Cadastra uma nova tarefa."""
+
+    title = request.form.get("title", "")
+    description = request.form.get("description", "")
+    priority = request.form.get("priority", "Média")
+
+    try:
+        create_task(title, description, priority)
+        flash("Tarefa cadastrada com sucesso!", "success")
+
+    except ValueError as error:
+        flash(str(error), "error")
+
+    return redirect(url_for("index"))
+
+@app.route("/editar/<int:task_id>", methods=["GET", "POST"])
+def editar(task_id):
+    """Consulta e atualiza uma tarefa."""
+
+    task = get_task(task_id)
+
+    if task is None:
+        flash("Tarefa não encontrada.", "error")
+        return redirect(url_for("index"))
+
+    if request.method == "POST":
+
+        title = request.form.get("title", "")
+        description = request.form.get("description", "")
+        priority = request.form.get("priority", "")
+        status = request.form.get("status", "")
+
+        try:
+            update_task(
+                task_id,
+                title,
+                description,
+                priority,
+                status
+            )
+
+            flash("Tarefa atualizada com sucesso!", "success")
+            return redirect(url_for("index"))
+
+        except ValueError as error:
+            flash(str(error), "error")
+
+    return render_template(
+        "editar.html",
+        task=task,
+        priorities=PRIORITIES,
+        statuses=STATUSES
+    )
+
+@app.route("/excluir/<int:task_id>", methods=["POST"])
+def excluir(task_id):
+    """Exclui uma tarefa."""
+
+    if delete_task(task_id):
+        flash("Tarefa excluída com sucesso!", "success")
+    else:
+        flash("Tarefa não encontrada.", "error")
+
+    return redirect(url_for("index"))
+
+if __name__ == "__main__":
+    app.run(debug=True)

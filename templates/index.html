@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechFlow Solutions | Gestão de Tarefas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>TechFlow Solutions</h1>
+        <p>Gestão inteligente de tarefas</p>
+    </div>
+
+    <span class="system-label">TASK MANAGEMENT</span>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Painel de gerenciamento</h2>
+        <p>Organize as atividades e acompanhe o progresso da equipe.</p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="form-card">
+
+        <h2>+ Nova tarefa</h2>
+
+        <form action="{{ url_for('criar') }}" method="POST">
+
+            <label for="title">Título da tarefa</label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Ex.: Organizar entregas"
+                required
+            >
+
+            <label for="description">Descrição</label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Descreva a atividade..."
+            ></textarea>
+
+            <label for="priority">Prioridade</label>
+
+            <select id="priority" name="priority">
+
+                {% for priority in priorities %}
+                    <option value="{{ priority }}"
+                        {% if priority == 'Média' %}selected{% endif %}>
+                        {{ priority }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="btn-primary">
+                Cadastrar tarefa
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="tasks-section">
+
+        <h2>Lista de tarefas</h2>
+
+        <div class="task-grid">
+
+            {% for task in tasks %}
+
+                <article class="task-card">
+
+                    <div class="task-top">
+
+                        <span class="priority {{ task['priority']|lower }}">
+                            {{ task['priority'] }}
+                        </span>
+
+                        <span class="task-id">
+                            #{{ task['id'] }}
+                        </span>
+
+                    </div>
+
+                    <h3>{{ task['title'] }}</h3>
+
+                    <p>
+                        {{ task['description'] or 'Sem descrição.' }}
+                    </p>
+
+                    <div class="task-status">
+                        Status:
+                        <strong>{{ task['status'] }}</strong>
+                    </div>
+
+                    <div class="task-actions">
+
+                        <a
+                            class="btn-edit"
+                            href="{{ url_for('editar', task_id=task['id']) }}"
+                        >
+                            Editar
+                        </a>
+
+                        <form
+                            action="{{ url_for('excluir', task_id=task['id']) }}"
+                            method="POST"
+                            onsubmit="return confirm('Deseja excluir esta tarefa?')"
+                        >
+                            <button type="submit" class="btn-delete">
+                                Excluir
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% else %}
+
+                <p class="empty">
+                    Nenhuma tarefa cadastrada ainda.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>TechFlow Solutions © 2026 | Sistema de Gerenciamento Ágil</p>
+</footer>
+
+</body>
+</html>

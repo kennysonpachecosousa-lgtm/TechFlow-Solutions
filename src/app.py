@@ -1,4 +1,6 @@
+import os
 
+from dotenv import load_dotenv
 from flask import Flask, flash, redirect, render_template, request, url_for
 
 from src.database import init_db
@@ -12,11 +14,14 @@ from src.models import (
     update_task,
 )
 
+load_dotenv()
 # Configuração principal da aplicação
 app = Flask(__name__, template_folder="../templates", static_folder="../static")
 
-app.config["SECRET_KEY"] = "techflow-development-key"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
 
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError("A variável SECRET_KEY não foi configurada.")
 # Inicialização do banco de dados
 init_db()
 
@@ -100,4 +105,4 @@ def excluir(task_id):
     return redirect(url_for("index"))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)

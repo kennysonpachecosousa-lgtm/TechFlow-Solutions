@@ -1,6 +1,5 @@
 @startuml
 title Diagrama de Casos de Uso - TechFlow Solutions
-
 left to right direction
 
 actor "Usuário" as Usuario
@@ -11,12 +10,14 @@ rectangle "Sistema TechFlow Solutions" {
     usecase "Editar tarefa" as UC3
     usecase "Excluir tarefa" as UC4
     usecase "Validar dados" as UC5
+    usecase "Gerar relatório de produtividade" as UC6
 }
 
 Usuario --> UC1
 Usuario --> UC2
 Usuario --> UC3
 Usuario --> UC4
+Usuario --> UC6
 
 UC1 ..> UC5 : <<include>>
 UC3 ..> UC5 : <<include>>

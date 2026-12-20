@@ -1,0 +1,37 @@
+@startuml
+title Diagrama de Classes - TechFlow Solutions
+
+class Tarefa {
+    + id: int
+    + title: str
+    + description: str
+    + priority: str
+    + status: str
+    + created_at: datetime
+}
+
+class ModelosTarefa {
+    + create_task()
+    + get_all_tasks()
+    + get_task()
+    + update_task()
+    + delete_task()
+}
+
+class BancoDeDados {
+    + get_connection()
+    + init_db()
+}
+
+class AplicacaoFlask {
+    + index()
+    + criar()
+    + editar()
+    + excluir()
+}
+
+AplicacaoFlask --> ModelosTarefa
+ModelosTarefa --> BancoDeDados
+BancoDeDados --> Tarefa : armazena
+
+@enduml

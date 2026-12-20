@@ -1,8 +1,14 @@
 import pytest
 
 from src import database
-from src.models import create_task, delete_task, get_all_tasks, get_task, update_task
-
+from src.models import (
+    create_task,
+    delete_task,
+    get_all_tasks,
+    get_task,
+    update_task,
+    get_productivity_report
+)
 
 @pytest.fixture
 def banco_teste(tmp_path, monkeypatch):
@@ -73,3 +79,31 @@ def test_impedir_titulo_vazio(banco_teste):
 def test_impedir_prioridade_invalida(banco_teste):
     with pytest.raises(ValueError):
         create_task("Tarefa", "Descrição", "Urgente")
+
+
+def test_relatorio_produtividade(banco_teste):
+    create_task("Tarefa 1", "Descrição 1", "Alta")
+    task_id = create_task("Tarefa 2", "Descrição 2", "Baixa")
+
+    update_task(
+        task_id,
+        "Tarefa 2",
+        "Descrição 2",
+        "Baixa",
+        "Em Progresso"
+    )
+
+    relatorio = get_productivity_report()
+
+    assert relatorio["total"] == 2
+    assert relatorio["status"]["A Fazer"] == 1
+    assert relatorio["status"]["Em Progresso"] == 1
+    assert relatorio["prioridade"]["Alta"] == 1
+    assert relatorio["prioridade"]["Baixa"] == 1
+
+def test_relatorio_sem_tarefas(banco_teste):
+    relatorio = get_productivity_report()
+
+    assert relatorio["total"] == 0
+    assert relatorio["status"] == {}
+    assert relatorio["prioridade"] == {}

@@ -5,10 +5,11 @@ from src.models import (
     create_task,
     delete_task,
     get_all_tasks,
+    get_productivity_report,
     get_task,
     update_task,
-    get_productivity_report
 )
+
 
 @pytest.fixture
 def banco_teste(tmp_path, monkeypatch):

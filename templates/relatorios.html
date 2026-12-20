@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Produtividade - TechFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>TechFlow Solutions</h1>
+        <p>Relatório de Produtividade da Equipe</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Visão geral</h2>
+            <div class="card">
+                <h3>Total de tarefas cadastradas</h3>
+                <p>{{ report.total }}</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Tarefas por status</h2>
+
+            {% for status, quantidade in report.status.items() %}
+                <div class="card">
+                    <strong>{{ status }}</strong>
+                    <p>{{ quantidade }} tarefa(s)</p>
+                </div>
+            {% else %}
+                <p>Nenhuma tarefa cadastrada.</p>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2>Tarefas por prioridade</h2>
+
+            {% for prioridade, quantidade in report.prioridade.items() %}
+                <div class="card">
+                    <strong>{{ prioridade }}</strong>
+                    <p>{{ quantidade }} tarefa(s)</p>
+                </div>
+            {% else %}
+                <p>Nenhuma tarefa cadastrada.</p>
+            {% endfor %}
+        </section>
+
+        <a href="{{ url_for('index') }}">Voltar ao painel principal</a>
+    </main>
+
+</body>
+</html>

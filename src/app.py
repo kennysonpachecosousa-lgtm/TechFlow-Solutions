@@ -10,6 +10,7 @@ from src.models import (
     create_task,
     delete_task,
     get_all_tasks,
+    get_productivity_report,
     get_task,
     update_task,
 )
@@ -36,7 +37,15 @@ def index():
         priorities=PRIORITIES,
         statuses=STATUSES
     )
+@app.route("/relatorios")
+def relatorios():
+    """Exibe o relatório de produtividade da equipe."""
+    report = get_productivity_report()
 
+    return render_template(
+        "relatorios.html",
+        report=report
+    )
 @app.route("/criar", methods=["POST"])
 def criar():
     """Cadastra uma nova tarefa."""

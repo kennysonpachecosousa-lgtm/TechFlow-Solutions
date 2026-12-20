@@ -1,4 +1,3 @@
-
 from src.database import get_connection
 
 # Opções permitidas no sistema
@@ -90,4 +89,39 @@ def delete_task(task_id):
         )
 
         return cursor.rowcount > 0
-    
+
+def get_productivity_report():
+    """Gera indicadores de produtividade das tarefas."""
+
+    with get_connection() as connection:
+        total = connection.execute(
+            "SELECT COUNT(*) FROM tasks"
+        ).fetchone()[0]
+
+        status_counts = connection.execute(
+            """
+            SELECT status, COUNT(*) AS quantidade
+            FROM tasks
+            GROUP BY status
+            """
+        ).fetchall()
+
+        priority_counts = connection.execute(
+            """
+            SELECT priority, COUNT(*) AS quantidade
+            FROM tasks
+            GROUP BY priority
+            """
+        ).fetchall()
+
+        return {
+            "total": total,
+            "status": {
+                item["status"]: item["quantidade"]
+                for item in status_counts
+            },
+            "prioridade": {
+                item["priority"]: item["quantidade"]
+                for item in priority_counts
+            }
+        }

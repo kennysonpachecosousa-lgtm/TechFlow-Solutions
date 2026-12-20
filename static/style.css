@@ -1,5 +1,4 @@
-
-/* Configurações gerais */
+/* CONFIGURAÇÕES GERAIS */
 * {
     margin: 0;
     padding: 0;
@@ -10,11 +9,13 @@ body {
     font-family: Arial, sans-serif;
     background: #f1f5f9;
     color: #1e293b;
+    line-height: 1.6;
 }
 
-/* Cabeçalho */
-.header {
-    background: #10243e;
+/* CABEÇALHO */
+.header,
+body > header {
+    background: linear-gradient(135deg, #10243e, #1e3a5f);
     color: white;
     padding: 25px 7%;
     display: flex;
@@ -22,12 +23,14 @@ body {
     align-items: center;
 }
 
-.header h1 {
+.header h1,
+body > header h1 {
     font-size: 26px;
     margin-bottom: 6px;
 }
 
-.header p {
+.header p,
+body > header p {
     color: #b8c7d9;
 }
 
@@ -37,7 +40,7 @@ body {
     color: #60a5fa;
 }
 
-/* Conteúdo principal */
+/* CONTEÚDO PRINCIPAL */
 .container {
     width: 86%;
     max-width: 1200px;
@@ -57,7 +60,71 @@ body {
     color: #64748b;
 }
 
-/* Formulário */
+/* RELATÓRIO DE PRODUTIVIDADE */
+body > main {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+body > main section {
+    margin-bottom: 25px;
+}
+
+body > main section h2 {
+    font-size: 20px;
+    color: #10243e;
+    margin-bottom: 15px;
+}
+
+body > main .card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    margin-bottom: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+body > main .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+}
+
+body > main .card strong {
+    display: block;
+    color: #2563eb;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+body > main .card p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+body > main section:first-child .card {
+    border-left: 5px solid #2563eb;
+}
+
+body > main section:nth-child(2) .card {
+    border-left: 5px solid #0d9488;
+}
+
+body > main section:nth-child(3) .card {
+    border-left: 5px solid #f59e0b;
+}
+
+body > main section > p {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+
+/* FORMULÁRIO */
 .form-card {
     background: white;
     padding: 25px;
@@ -92,7 +159,7 @@ textarea {
     resize: vertical;
 }
 
-/* Botões */
+/* BOTÕES */
 button,
 .btn-edit {
     border: none;
@@ -123,7 +190,7 @@ button,
     color: #b91c1c;
 }
 
-/* Cartões de tarefas */
+/* CARTÕES DE TAREFAS */
 .task-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -192,7 +259,7 @@ button,
     margin-top: 18px;
 }
 
-/* Mensagens */
+/* MENSAGENS */
 .message {
     padding: 12px;
     margin-bottom: 15px;
@@ -214,15 +281,26 @@ button,
     padding: 15px;
 }
 
-/* Link de retorno */
-.back-link {
+/* LINK DE RETORNO */
+.back-link,
+body > main > a {
     display: inline-block;
-    margin: 18px 0 0 12px;
-    color: #2563eb;
+    margin: 15px 0;
+    padding: 11px 18px;
+    background: #2563eb;
+    color: white;
+    border-radius: 7px;
     text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
 }
 
-/* Rodapé */
+.back-link:hover,
+body > main > a:hover {
+    background: #1d4ed8;
+}
+
+/* RODAPÉ */
 footer {
     text-align: center;
     padding: 25px;
@@ -230,9 +308,10 @@ footer {
     font-size: 13px;
 }
 
-/* Responsividade */
+/* RESPONSIVIDADE */
 @media (max-width: 600px) {
-    .header {
+    .header,
+    body > header {
         padding: 20px;
     }
 
@@ -240,7 +319,13 @@ footer {
         display: none;
     }
 
-    .container {
+    .container,
+    body > main {
         width: 92%;
+        margin: 25px auto;
+    }
+
+    body > main .card {
+        padding: 18px;
     }
 }

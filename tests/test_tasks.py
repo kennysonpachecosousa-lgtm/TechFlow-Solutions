@@ -1,13 +1,7 @@
 import pytest
 
 from src import database
-from src.models import (
-    create_task,
-    get_all_tasks,
-    get_task,
-    update_task,
-    delete_task
-)
+from src.models import create_task, delete_task, get_all_tasks, get_task, update_task
 
 
 @pytest.fixture

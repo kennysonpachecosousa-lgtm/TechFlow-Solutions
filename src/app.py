@@ -1,15 +1,15 @@
 
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, flash, redirect, render_template, request, url_for
 
 from src.database import init_db
 from src.models import (
+    PRIORITIES,
+    STATUSES,
     create_task,
+    delete_task,
     get_all_tasks,
     get_task,
     update_task,
-    delete_task,
-    PRIORITIES,
-    STATUSES
 )
 
 # Configuração principal da aplicação

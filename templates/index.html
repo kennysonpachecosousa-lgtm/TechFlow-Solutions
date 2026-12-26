@@ -27,6 +27,11 @@
     <section class="welcome">
         <h2>Painel de gerenciamento</h2>
         <p>Organize as atividades e acompanhe o progresso da equipe.</p>
+
+        
+<a href="{{ url_for('relatorios') }}" class="btn-relatorios">
+    📊 Acessar relatórios
+</a>
     </section>
 
     {% with messages = get_flashed_messages(with_categories=true) %}

@@ -6,20 +6,21 @@
 ![SQLite](https://img.shields.io/badge/Database-SQLite-blue)
 ![Tests](https://img.shields.io/badge/Tests-Pytest-green)
 ![Quality](https://img.shields.io/badge/Code%20Quality-Ruff-purple)
+![CI](https://img.shields.io/badge/CI-GitHub%20Actions-success)
 
 ## 1. Apresentação do projeto
 
 O **TechFlow Solutions** é uma aplicação web desenvolvida para auxiliar equipes na organização, no acompanhamento e no gerenciamento de tarefas relacionadas a projetos.
 
-A proposta é oferecer uma ferramenta simples e centralizada, permitindo que os integrantes acompanhem as atividades, identifiquem prioridades e visualizem o andamento das demandas.
+A ferramenta permite cadastrar, visualizar, editar e excluir tarefas, acompanhar prioridades e controlar o andamento das atividades.
 
-O sistema foi desenvolvido como parte de um projeto acadêmico com foco na aplicação de conceitos de desenvolvimento de software, metodologias ágeis, controle de versão, testes automatizados e integração contínua.
+O projeto foi desenvolvido como parte de uma atividade acadêmica, aplicando conceitos de desenvolvimento de software, metodologia ágil, controle de versão, testes automatizados, segurança e integração contínua.
 
 ## 2. Problema identificado
 
 Em equipes que desenvolvem projetos, a falta de organização das atividades pode provocar atrasos, dificuldade de comunicação, perda de informações e falta de visibilidade sobre o andamento do trabalho.
 
-O TechFlow busca reduzir esses problemas por meio de um ambiente que centraliza o registro e o acompanhamento das tarefas.
+O TechFlow busca reduzir esses problemas por meio de um ambiente centralizado para registrar e acompanhar tarefas.
 
 ## 3. Objetivos
 
@@ -32,41 +33,36 @@ Desenvolver uma aplicação web para gerenciamento de tarefas, aplicando boas pr
 - Organizar as atividades de uma equipe.
 - Permitir o acompanhamento das tarefas.
 - Identificar prioridades e situações de execução.
-- Aplicar conceitos de metodologias ágeis.
-- Utilizar controle de versão com Git e GitHub.
+- Aplicar conceitos de metodologia ágil.
+- Utilizar Git e GitHub para controle de versão.
 - Implementar testes automatizados.
 - Verificar a qualidade do código.
-- Automatizar verificações por meio do GitHub Actions.
+- Automatizar verificações com GitHub Actions.
 - Documentar as decisões e a evolução do projeto.
 
 ## 4. Escopo e funcionalidades
 
-### Funcionalidades implementadas
+O sistema disponibiliza as seguintes funcionalidades:
 
 - Cadastro de tarefas.
 - Listagem das tarefas cadastradas.
 - Edição de informações.
 - Exclusão de tarefas.
-- Definição de prioridades:
-  - Baixa;
-  - Média;
-  - Alta.
-- Controle de status:
-  - A Fazer;
-  - Em Progresso;
-  - Concluído.
+- Definição de prioridades: Baixa, Média e Alta.
+- Controle de status: A Fazer, Em Progresso e Concluído.
 - Validação de campos obrigatórios.
 - Armazenamento persistente utilizando SQLite.
+- Relatório de produtividade da equipe.
 
-### Evolução planejada
+### Relatório de produtividade
 
-Será desenvolvido um módulo de relatório de produtividade da equipe, com indicadores sobre a distribuição e a situação das tarefas.
+Como evolução do escopo inicial, foi implementado um módulo de relatório de produtividade.
 
-Essa funcionalidade será incorporada como uma mudança de escopo, com registro no quadro Kanban, implementação, testes e documentação da justificativa.
+A funcionalidade permite visualizar informações consolidadas sobre as tarefas, auxiliando no acompanhamento da distribuição e da situação das atividades.
 
 ## 5. Tecnologias utilizadas
 
-| Tecnologia | Aplicação no projeto |
+| Tecnologia | Aplicação |
 |---|---|
 | Python | Linguagem principal |
 | Flask | Desenvolvimento da aplicação web |
@@ -74,8 +70,8 @@ Essa funcionalidade será incorporada como uma mudança de escopo, com registro 
 | HTML5 | Estrutura das páginas |
 | CSS3 | Estilização da interface |
 | Pytest | Testes automatizados |
-| Ruff | Análise estática e qualidade do código |
-| python-dotenv | Carregamento de variáveis de ambiente |
+| Ruff | Qualidade e análise estática |
+| python-dotenv | Gerenciamento de variáveis de ambiente |
 | Git | Controle de versão |
 | GitHub | Hospedagem do repositório |
 | GitHub Projects | Gerenciamento das atividades |
@@ -85,48 +81,18 @@ Essa funcionalidade será incorporada como uma mudança de escopo, com registro 
 
 O projeto utiliza uma organização modular, separando as responsabilidades da aplicação.
 
-- `app.py`: controla as rotas e a comunicação entre a interface e as operações do sistema.
-- `models.py`: concentra as operações de cadastro, consulta, atualização e exclusão.
-- `database.py`: gerencia a conexão e a inicialização do banco de dados.
+- `src/app.py`: controla as rotas e a comunicação entre a interface e as operações do sistema.
+- `src/models.py`: concentra as operações de gerenciamento das tarefas e os dados do relatório.
+- `src/database.py`: gerencia a conexão e a inicialização do banco de dados.
 - `templates/`: armazena as páginas HTML.
 - `static/`: contém os arquivos de estilização.
 - `tests/`: contém os testes automatizados.
+- `docs/`: armazena a documentação e os diagramas UML.
 - `.github/workflows/`: armazena a configuração da integração contínua.
-
-### Estrutura de diretórios
-
-```text
-TechFlow-Solutions/
-├── src/
-│   ├── __init__.py
-│   ├── app.py
-│   ├── database.py
-│   └── models.py
-├── tests/
-│   ├── __init__.py
-│   └── test_tasks.py
-├── templates/
-│   ├── index.html
-│   └── editar.html
-├── static/
-│   └── style.css
-├── docs/
-├── .github/
-│   └── workflows/
-│       └── tests.yml
-├── .gitignore
-├── .env
-├── requirements.txt
-└── README.md
-```
-
-**Observação:** o arquivo `.env` é utilizado localmente para armazenar configurações sensíveis e não deve ser enviado ao repositório. Ele é protegido pelo `.gitignore`.
 
 ## 7. Instalação e configuração
 
 ### 7.1. Requisitos
-
-Para executar o projeto, é necessário possuir:
 
 - Python 3.12 ou compatível.
 - Git.
@@ -147,47 +113,45 @@ cd TechFlow-Solutions
 
 ### 7.4. Criar ambiente virtual
 
-No Windows:
-
 ```powershell
 python -m venv venv
 ```
 
-Ativar o ambiente:
+### 7.5. Ativar ambiente virtual
+
+No Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 7.5. Instalar dependências
+### 7.6. Instalar dependências
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 7.6. Configurar a chave secreta
+### 7.7. Configurar a chave secreta
 
-O projeto utiliza uma variável de ambiente chamada `SECRET_KEY`, evitando manter uma chave fixa diretamente no código.
+O projeto utiliza uma variável de ambiente chamada `SECRET_KEY`.
 
-Crie um arquivo chamado `.env` na raiz do projeto, com o seguinte formato:
+Crie um arquivo `.env` na raiz do projeto:
 
 ```env
-SECRET_KEY=COLOQUE_SUA_CHAVE_ALEATORIA_AQUI
+SECRET_KEY=SUA_CHAVE_ALEATORIA
 ```
 
-Gere uma chave segura com Python:
+Para gerar uma chave aleatória:
 
 ```powershell
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-Copie o resultado e coloque no lugar indicado no arquivo `.env`.
-
-**Importante:** não compartilhe sua chave e não envie o arquivo `.env` ao GitHub.
+Não compartilhe sua chave secreta e não envie o arquivo `.env` ao GitHub.
 
 ## 8. Como executar a aplicação
 
-Com o ambiente virtual ativado e a configuração realizada, execute:
+Com o ambiente virtual ativado e as dependências instaladas, execute:
 
 ```bash
 python -m src.app
@@ -213,6 +177,8 @@ Os testes contemplam:
 4. Exclusão de tarefas.
 5. Impedimento de cadastro com título vazio.
 6. Validação de prioridades inválidas.
+7. Teste do relatório de produtividade.
+8. Teste do relatório quando não existem tarefas.
 
 ### Executar os testes
 
@@ -220,9 +186,9 @@ Os testes contemplam:
 python -m pytest -v
 ```
 
-Os testes utilizam um banco de dados temporário, evitando interferências nos dados utilizados pela aplicação.
+A última execução local apresentada durante o desenvolvimento registrou oito testes aprovados.
 
-A execução local realizada durante o desenvolvimento apresentou seis testes aprovados.
+Os testes utilizam um banco de dados temporário, evitando interferências nos dados utilizados pela aplicação.
 
 ## 10. Qualidade do código
 
@@ -234,7 +200,7 @@ Para executar:
 python -m ruff check src tests
 ```
 
-O resultado esperado é:
+Resultado esperado:
 
 ```text
 All checks passed!
@@ -242,7 +208,7 @@ All checks passed!
 
 ## 11. Integração contínua (CI)
 
-O projeto utiliza GitHub Actions para automatizar verificações sempre que alterações são enviadas para a branch `main` ou quando são abertos pull requests direcionados a essa branch.
+O projeto utiliza GitHub Actions para automatizar verificações quando alterações são enviadas para a branch `main` ou quando são abertos pull requests direcionados a essa branch.
 
 O fluxo executa as seguintes etapas:
 
@@ -254,21 +220,21 @@ O fluxo executa as seguintes etapas:
 
 A integração contínua permite identificar problemas antes que alterações sejam incorporadas ao projeto.
 
-O resultado de cada execução pode ser acompanhado na aba **Actions** do GitHub.
+Os resultados podem ser acompanhados na aba **Actions** do GitHub.
 
 ## 12. Metodologia ágil
 
 O desenvolvimento utiliza uma abordagem baseada em Kanban.
 
-As atividades são organizadas em três etapas:
+As atividades são organizadas em três colunas:
 
 - **To Do:** atividades pendentes.
 - **In Progress:** atividades em desenvolvimento.
 - **Done:** atividades concluídas.
 
-O gerenciamento é realizado pelo GitHub Projects, permitindo acompanhar o andamento das atividades e organizar as prioridades.
+O gerenciamento é realizado pelo GitHub Projects, permitindo acompanhar o andamento das atividades e organizar prioridades.
 
-As alterações do código são registradas por meio de commits, utilizando mensagens que identificam o tipo de mudança realizada.
+O histórico de desenvolvimento é registrado por meio de commits, utilizando mensagens que identificam o tipo de alteração realizada.
 
 ## 13. Segurança da aplicação
 
@@ -281,31 +247,45 @@ Durante o desenvolvimento foram adotadas medidas para reduzir a exposição de i
 - Utilização de consultas SQL parametrizadas nas operações com o banco de dados.
 - Desativação do modo de depuração na inicialização normal da aplicação.
 
-Essas medidas ajudam a evitar a exposição de configurações e reduzem riscos comuns durante o desenvolvimento.
+Essas medidas ajudam a reduzir riscos comuns durante o desenvolvimento.
 
-**Limitação:** a aplicação utiliza o servidor de desenvolvimento do Flask e não está configurada para implantação em ambiente de produção. Uma implantação real exige servidor WSGI adequado, configuração de ambiente e outras medidas de segurança.
+**Limitação:** a aplicação utiliza o servidor de desenvolvimento do Flask e não está configurada para implantação em ambiente de produção.
 
 ## 14. Mudança de escopo
 
 Durante o planejamento inicial, o sistema foi definido para realizar operações básicas de gerenciamento de tarefas.
 
-Como evolução do projeto, foi identificada a possibilidade de acrescentar um relatório de produtividade da equipe.
+Ao longo do desenvolvimento, foi identificada a necessidade de oferecer uma visão consolidada da produtividade da equipe.
 
-A proposta é permitir uma visão consolidada das tarefas, facilitando a identificação de atividades concluídas, pendentes e em andamento.
+Por esse motivo, o escopo foi ampliado com a implementação do módulo de relatório de produtividade.
 
-A mudança será registrada no GitHub Projects e acompanhada de implementação, testes e atualização da documentação.
+A mudança foi incorporada ao projeto, registrada no histórico de desenvolvimento e acompanhada de testes automatizados.
 
-## 15. Documentação complementar
+Essa evolução demonstra a possibilidade de adaptar o planejamento às necessidades identificadas durante o desenvolvimento.
 
-Os documentos técnicos, diagramas UML e demais evidências do desenvolvimento serão organizados no diretório `docs/`.
+## 15. Diagramas UML
 
-Essa documentação tem como finalidade registrar a arquitetura, os requisitos, as decisões técnicas e a evolução do sistema.
+Foram elaborados dois diagramas para representar a estrutura e as funcionalidades do sistema.
+
+### Diagrama de casos de uso
+
+Representa as interações entre o usuário e as funcionalidades disponíveis no TechFlow Solutions.
+
+Arquivo: `docs/diagrama-casos-de-uso.puml`
+
+### Diagrama de classes
+
+Representa os principais elementos da aplicação, seus atributos, métodos e relacionamentos.
+
+Arquivo: `docs/diagrama-de-classes.puml`
+
+As imagens e os arquivos-fonte dos diagramas estão disponíveis no diretório `docs/`.
 
 ## 16. Considerações finais
 
-O TechFlow Solutions permite aplicar, de maneira prática, conhecimentos relacionados ao desenvolvimento web, banco de dados, controle de versão, testes automatizados e metodologias ágeis.
+O TechFlow Solutions permitiu aplicar, de maneira prática, conhecimentos relacionados ao desenvolvimento web, banco de dados, controle de versão, testes automatizados, segurança e metodologias ágeis.
 
-Além da implementação das funcionalidades, o projeto busca demonstrar a importância da documentação, da segurança e da integração contínua durante o ciclo de desenvolvimento de software.
+Além da implementação das funcionalidades, o projeto demonstra a importância da documentação, da qualidade do código e da integração contínua durante o ciclo de desenvolvimento de software.
 
 ## 17. Repositório
 
